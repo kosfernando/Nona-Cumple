@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños Nona!</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+    <div class="card">
+        <h1>¡Feliz Cumpleaños!</h1>
+        <span class="nona-name">Nona</span>
+        
+        <div class="heart">❤️</div>
+
+        <div class="mensaje-emotivo">
+            <p>Gracias por haber estado conmigo siempre, acompañándome en los momentos justos de mi vida.</p>
+            <p>Nunca olvido y te agradezco de todo corazón por ir al <strong>inter</strong> casi a diario durante mi niñez; esos detalles me marcaron para siempre.</p>
+            <p>Quiero que sepas que <strong>siempre estarás en mi corazón</strong>.</p>
+        </div>
+
+        <button class="btn" onclick="lanzarConfeti()">¡Te quiero, Nona! 🎉</button>
+    </div>
+
+    <script>
+        function crearConfeti() {
+            const colores = ['#ff4d6d', '#ffb3c1', '#ff758f', '#c9184a', '#ffccd5', '#ffd166', '#06d6a0'];
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.backgroundColor = colores[Math.floor(Math.random() * colores.length)];
+            confetti.style.width = Math.random() * 8 + 5 + 'px';
+            confetti.style.height = confetti.style.width;
+            confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
+            confetti.style.opacity = Math.random();
+            
+            document.body.appendChild(confetti);
+
+            setTimeout(() => { confetti.remove(); }, 5000);
+        }
+
+        // Lluvia suave automática
+        setInterval(crearConfeti, 150);
+
+        // Explosión de confeti al hacer clic
+        function lanzarConfeti() {
+            for(let i=0; i<60; i++) {
+                setTimeout(crearConfeti, i * 15);
+            }
+        }
+    </script>
+</body>
+</html>
